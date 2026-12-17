@@ -345,7 +345,7 @@ void MainComponent::rebuildChannelLists()
 void MainComponent::showAudioSettings()
 {
     // false = einzelne Kanaele (Mono) statt Stereopaare
-    auto* sel = new juce::AudioDeviceSelectorComponent (deviceManager, 0, 32, 0, 32, false, false, false, false);
+    auto* sel = new juce::AudioDeviceSelectorComponent (deviceManager, 0, 48, 0, 48, false, false, false, false);
     sel->setSize (540, 480);
 
     juce::DialogWindow::LaunchOptions o;
@@ -481,7 +481,7 @@ void MainComponent::loadSettings()
 {
     auto root = juce::parseXML (settingsFile());
     const juce::XmlElement* dev = root != nullptr ? root->getChildByName ("DEVICESETUP") : nullptr;
-    deviceManager.initialise (32, 32, dev, true);
+    deviceManager.initialise (48, 48, dev, true);
 
     bool any = false;
     if (root != nullptr)
